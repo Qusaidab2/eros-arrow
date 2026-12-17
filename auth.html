@@ -438,8 +438,10 @@
           email: emailValue,
           password: passwordValue,
           options: {
-            emailRedirectTo: window.location.origin +
-              window.location.pathname.replace(/[^/]*$/, "index.html"),
+           emailRedirectTo: new URL(
+  "./auth.html",
+  window.location.href
+).toString(),
             data: {
               display_name: displayName.value.trim(),
               date_of_birth: dob.value
