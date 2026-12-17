@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17141a">
+  <title>Join Ero's Arrow</title>
+
+  <style>
+    :root {
+      --ink: #17141a;
+      --gold: #d9b978;
+      --gold-light: #f0dba9;
+      --cream: #f7f2e9;
+      --muted: #bdb4aa;
+      --line: rgba(217,185,120,.24);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, #302632, var(--ink) 65%);
+      color: var(--cream);
+      font-family: Inter, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      text-align: center;
+      font-family: Georgia, serif;
+      letter-spacing: .14em;
+      font-size: 17px;
+    }
+
+    .brand span {
+      color: var(--gold);
+      font-size: 25px;
+      margin-right: 8px;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 45px 18px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      padding: 36px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.035);
+      box-shadow: 0 20px 80px rgba(0,0,0,.2);
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 35px;
+      margin: 12px 0;
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      background: rgba(0,0,0,.25);
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .switch button.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .field { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.22);
+      color: var(--cream);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    input::placeholder { color: #817771; }
+
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      margin: 19px 0;
+    }
+
+    .terms input {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .submit {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #211a19;
+      font-weight: 750;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .submit:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .status {
+      min-height: 20px;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 17px;
+      color: var(--gold-light);
+      overflow-wrap: anywhere;
+    }
+
+    .back {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    .back a { color: var(--gold); }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #817771;
+      font-size: 10px;
+    }
+
+    @media(max-width:480px) {
+      .card { padding: 25px 20px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="./index.html">
+    <span>➶</span> ERO'S ARROW
+  </a>
+</header>
+
+<main>
+  <section class="card">
+
+    <div class="eyebrow">Where compatibility meets possibility</div>
+
+    <h1 id="heading">Create your account.</h1>
+
+    <p class="intro" id="intro">
+      Your next meaningful connection could begin here.
+    </p>
+
+    <div class="switch">
+      <button type="button" id="signupTab" class="active">
+        Sign Up
+      </button>
+      <button type="button" id="loginTab">
+        Log In
+      </button>
+    </div>
+
+    <form id="authForm">
+
+      <div id="signupFields">
+
+        <div class="field">
+          <label for="displayName">Display name</label>
+          <input
+            type="text"
+            id="displayName"
+            placeholder="What should we call you?"
+            minlength="2"
+            maxlength="40"
+            autocomplete="nickname"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input
+            type="date"
+            id="dob"
+            required
+          >
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="At least 8 characters"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <div id="confirmField" class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Enter your password again"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <label class="terms" id="termsField">
+        <input type="checkbox" id="terms" required>
+        <span>
+          I confirm that I am at least 18 years old and agree to
+          the Ero's Arrow Terms of Service and Privacy Policy.
+          <br><small>Our legal documents will be published before launch.</small>
+        </span>
+      </label>
+
+      <button type="submit" class="submit" id="submitButton">
+        Create Account
+      </button>
+
+      <div class="status" id="status" role="status"
+           aria-live="polite"></div>
+
+    </form>
+
+    <div class="back">
+      <a href="./index.html">← Back to homepage</a>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 Ero's Arrow · One arrow. Two hearts. One possibility.
+</footer>
+
+<script type="module">
+  import { supabase } from "./supabase.js";
+
+  const form = document.getElementById("authForm");
+  const signupTab = document.getElementById("signupTab");
+  const loginTab = document.getElementById("loginTab");
+  const signupFields = document.getElementById("signupFields");
+  const confirmField = document.getElementById("confirmField");
+  const termsField = document.getElementById("termsField");
+  const displayName = document.getElementById("displayName");
+  const dob = document.getElementById("dob");
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
+  const terms = document.getElementById("terms");
+  const submitButton = document.getElementById("submitButton");
+  const status = document.getElementById("status");
+  const heading = document.getElementById("heading");
+  const intro = document.getElementById("intro");
+
+  let mode = "signup";
+
+  // Set the latest permitted birth date (18 years ago).
+  const today = new Date();
+  const latestDOB = new Date(
+    today.getFullYear() - 18,
+    today.getMonth(),
+    today.getDate()
+  );
+
+  dob.max = [
+    latestDOB.getFullYear(),
+    String(latestDOB.getMonth() + 1).padStart(2, "0"),
+    String(latestDOB.getDate()).padStart(2, "0")
+  ].join("-");
+
+  function setMode(newMode) {
+    mode = newMode;
+    const signingUp = mode === "signup";
+
+    signupFields.hidden = !signingUp;
+    confirmField.hidden = !signingUp;
+    termsField.hidden = !signingUp;
+
+    displayName.disabled = !signingUp;
+    dob.disabled = !signingUp;
+    confirmPassword.disabled = !signingUp;
+    terms.disabled = !signingUp;
+
+    displayName.required = signingUp;
+    dob.required = signingUp;
+    confirmPassword.required = signingUp;
+    terms.required = signingUp;
+
+    signupTab.classList.toggle("active", signingUp);
+    loginTab.classList.toggle("active", !signingUp);
+
+    heading.textContent = signingUp
+      ? "Create your account."
+      : "Welcome back.";
+
+    intro.textContent = signingUp
+      ? "Your next meaningful connection could begin here."
+      : "Your next chapter could be waiting.";
+
+    submitButton.textContent = signingUp
+      ? "Create Account"
+      : "Log In";
+
+    password.autocomplete = signingUp
+      ? "new-password"
+      : "current-password";
+
+    status.textContent = "";
+  }
+
+  signupTab.addEventListener("click", () => setMode("signup"));
+  loginTab.addEventListener("click", () => setMode("login"));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    status.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "Please wait...";
+
+    try {
+      const emailValue = email.value.trim();
+      const passwordValue = password.value;
+
+      if (mode === "signup") {
+
+        if (passwordValue !== confirmPassword.value) {
+          throw new Error("Your passwords do not match.");
+        }
+
+        if (new Date(dob.value + "T00:00:00") > latestDOB) {
+          throw new Error("You must be at least 18 years old.");
+        }
+
+        if (!terms.checked) {
+          throw new Error("Please accept the terms to continue.");
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email: emailValue,
+          password: passwordValue,
+          options: {
+            emailRedirectTo: window.location.origin +
+              window.location.pathname.replace(/[^/]*$/, "index.html"),
+            data: {
+              display_name: displayName.value.trim(),
+              date_of_birth: dob.value
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          status.textContent = "Account created! Welcome to Ero's Arrow.";
+          window.location.href = "./index.html";
+        } else {
+          status.textContent =
+            "Registration successful! Please check your email to confirm your account.";
+        }
+
+      } else {
+
+        const { error } = await supabase.auth.signInWithPassword({
+          email: emailValue,
+          password: passwordValue
+        });
+
+        if (error) throw error;
+
+        status.textContent = "Login successful! Welcome back.";
+        window.location.href = "./index.html";
+      }
+
+    } catch (error) {
+      status.textContent = error.message || "Something went wrong.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent =
+        mode === "signup" ? "Create Account" : "Log In";
+    }
+  });
+
+</script>
+
+</body>
+</html>
