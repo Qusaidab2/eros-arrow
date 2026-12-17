@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17141a">
+<title>Dashboard | Ero's Arrow</title>
+
+<style>
+:root {
+  --ink: #17141a;
+  --panel: #211c24;
+  --panel-light: #29232c;
+  --gold: #d9b978;
+  --gold-light: #f0dba9;
+  --cream: #f7f2e9;
+  --muted: #bdb4aa;
+  --line: rgba(217,185,120,.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0,1fr);
+}
+
+.sidebar {
+  background: #141116;
+  border-right: 1px solid var(--line);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: .13em;
+  margin: 5px 0 48px;
+}
+
+.brand span {
+  color: var(--gold);
+  font-size: 25px;
+  margin-right: 9px;
+}
+
+.nav-label {
+  color: #817771;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin: 0 12px 15px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav a:hover, .nav a.active {
+  background: rgba(217,185,120,.11);
+  color: var(--gold-light);
+}
+
+.nav a.active {
+  border: 1px solid var(--line);
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-note {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 20px;
+  background: var(--panel);
+}
+
+.sidebar-note strong {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--gold-light);
+}
+
+.sidebar-note p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.logout {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.logout:hover { color: var(--gold); }
+
+main {
+  min-width: 0;
+  padding: 38px 5%;
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 55px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.avatar {
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--line);
+  background: var(--panel-light);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(32px,4vw,49px);
+  margin: 12px 0;
+  letter-spacing: -.025em;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg,#26202a,#1d1920);
+  padding: 25px;
+}
+
+.card-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.card h2 {
+  font-size: 28px;
+  margin: 15px 0 7px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wallet-value {
+  font-size: 38px !important;
+  color: var(--gold-light);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.section-title {
+  font-size: 25px;
+  margin: 0 0 19px;
+}
+
+.journey {
+  display: grid;
+  gap: 0;
+}
+
+.journey-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+
+.journey-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(217,185,120,.09);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.journey-text {
+  flex: 1;
+}
+
+.journey-text strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.journey-text p {
+  margin: 4px 0 0;
+}
+
+.status {
+  color: var(--gold);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.profile-button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 11px 19px;
+  margin-top: 12px;
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+.profile-button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+  line-height: 1.6;
+}
+
+.loading {
+  color: var(--gold);
+  padding: 100px 20px;
+  text-align: center;
+}
+
+#appContent { display: none; }
+
+.mobile-nav { display: none; }
+
+@media(max-width:850px) {
+  .app { grid-template-columns: 190px minmax(0,1fr); }
+  main { padding: 30px 24px; }
+  .sidebar { padding: 25px 12px; }
+}
+
+@media(max-width:650px) {
+  .app { display: block; }
+  .sidebar { display: none; }
+  main { padding: 27px 18px 100px; }
+  .topbar { margin-bottom: 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+
+  .mobile-nav {
+    position: fixed;
+    display: flex;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: rgba(20,17,22,.97);
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+    padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav a {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 9px;
+  }
+
+  .mobile-nav a.active { color: var(--gold); }
+  .mobile-nav span { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="loading">
+  Opening your Ero's Arrow account...
+</div>
+
+<div id="appContent">
+
+<div class="app">
+
+<aside class="sidebar">
+  <a class="brand" href="./dashboard.html">
+    <span>➶</span> ERO'S ARROW
+  </a>
+
+  <p class="nav-label">Your space</p>
+
+  <nav class="nav">
+    <a href="./dashboard.html" class="active">
+      <span class="nav-icon">⌂</span> Dashboard
+    </a>
+    <a href="#" aria-disabled="true" onclick="return false" title="Coming soon">
+      <span class="nav-icon">◎</span> My profile
+    </a>
+    <a href="#" aria-disabled="true" onclick="return false" title="Coming soon">
+      <span class="nav-icon">⌕</span> Discover
+    </a>
+    <a href="#" aria-disabled="true" onclick="return false" title="Coming soon">
+      <span class="nav-icon">♡</span> My arrows
+    </a>
+    <a href="#" aria-disabled="true" onclick="return false" title="Coming soon">
+      <span class="nav-icon">✉</span> Messages
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-note">
+      <strong>One arrow.</strong>
+      <p>Two hearts. One possibility. Your journey starts with you.</p>
+    </div>
+    <button class="logout" id="logoutButton">↗ Log out</button>
+  </div>
+</aside>
+
+<main>
+
+  <div class="topbar">
+    <div class="eyebrow">Your personal space</div>
+    <div class="topbar-right">
+      <div class="avatar" id="avatar">E</div>
+    </div>
+  </div>
+
+  <section class="welcome">
+    <div class="eyebrow">Welcome to Ero's Arrow</div>
+    <h1>Good to have you here,<br><span id="userName">...</span>.</h1>
+    <p class="subtitle">
+      Every meaningful connection begins somewhere.
+      This is where your journey begins.
+    </p>
+  </section>
+
+  <section class="grid">
+
+    <article class="card">
+      <div class="card-label">Your credit wallet</div>
+      <h2 class="wallet-value">Coming soon</h2>
+      <p>
+        Your personal credit wallet will appear here.
+        Daily rewards and credit transactions are being developed.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-label">Your membership</div>
+      <h2>Free</h2>
+      <p>
+        You're part of Ero's Arrow.
+        Your membership features will become available as the platform develops.
+      </p>
+    </article>
+
+    <article class="card wide">
+      <div class="eyebrow">Getting started</div>
+      <h2 class="section-title">Your journey</h2>
+
+      <div class="journey">
+
+        <div class="journey-item">
+          <div class="journey-icon">♡</div>
+          <div class="journey-text">
+            <strong>Create your personal profile</strong>
+            <p>Tell others a little about yourself.</p>
+          </div>
+          <span class="status">Next step</span>
+        </div>
+
+        <div class="journey-item">
+          <div class="journey-icon">⌕</div>
+          <div class="journey-text">
+            <strong>Discover potential connections</strong>
+            <p>Explore people who share your interests.</p>
+          </div>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="journey-item">
+          <div class="journey-icon">➶</div>
+          <div class="journey-text">
+            <strong>Send your first arrow</strong>
+            <p>Make a connection when the time feels right.</p>
+          </div>
+          <span class="status">Coming soon</span>
+        </div>
+
+      </div>
+    </article>
+
+    <article class="card wide">
+      <div class="card-label">Your account</div>
+      <h2 id="profileName">Your profile</h2>
+      <p id="profileEmail"></p>
+      <p id="memberSince"></p>
+      <p class="notice">
+        Your account is connected. More profile settings will be available soon.
+      </p>
+    </article>
+
+  </section>
+
+  <p class="notice">
+    Ero's Arrow is currently in development. Features and membership
+    benefits will become available as we build the platform.
+  </p>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="./dashboard.html" class="active">
+    <span>⌂</span>Home
+  </a>
+  <a href="#" onclick="return false" aria-disabled="true">
+    <span>◎</span>Profile
+  </a>
+  <a href="#" onclick="return false" aria-disabled="true">
+    <span>⌕</span>Discover
+  </a>
+  <a href="#" onclick="return false" aria-disabled="true">
+    <span>♡</span>Arrows
+  </a>
+  <a href="#" onclick="return false" aria-disabled="true">
+    <span>✉</span>Messages
+  </a>
+</nav>
+
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const loading = document.getElementById("loading");
+const appContent = document.getElementById("appContent");
+
+async function initializeDashboard() {
+  const { data: { session }, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !session) {
+    window.location.replace("./auth.html");
+    return;
+  }
+
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("display_name, created_at")
+    .eq("id", session.user.id)
+    .single();
+
+  if (error || !profile) {
+    loading.textContent =
+      "We couldn't load your profile. Please try logging in again.";
+    return;
+  }
+
+  const name = profile.display_name;
+
+  document.getElementById("userName").textContent = name;
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileEmail").textContent =
+    session.user.email || "";
+
+  document.getElementById("avatar").textContent =
+    name.charAt(0).toUpperCase();
+
+  document.getElementById("memberSince").textContent =
+    "Member since " +
+    new Date(profile.created_at).toLocaleDateString(undefined, {
+      month: "long",
+      year: "numeric"
+    });
+
+  loading.style.display = "none";
+  appContent.style.display = "block";
+}
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async () => {
+    const button = document.getElementById("logoutButton");
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      button.disabled = false;
+      button.textContent = "↗ Log out";
+      alert("Unable to log out. Please try again.");
+      return;
+    }
+
+    window.location.replace("./auth.html");
+  });
+
+initializeDashboard();
+</script>
+
+</body>
+</html>
