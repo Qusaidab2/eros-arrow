@@ -348,7 +348,19 @@
   const submitButton = document.getElementById("submitButton");
   const status = document.getElementById("status");
   const heading = document.getElementById("heading");
-  const intro = document.getElementById("intro");
+  const intro = document.getElementById("intro")
+  // Restore an existing session and handle email confirmation.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    window.location.replace("./dashboard.html");
+  }
+});
+
+const { data: { session } } = await supabase.auth.getSession();
+
+if (session) {
+  window.location.replace("./dashboard.html");
+};
 
   let mode = "signup";
 
@@ -453,7 +465,7 @@
 
         if (data.session) {
           status.textContent = "Account created! Welcome to Ero's Arrow.";
-          window.location.href = "./index.html";
+         window.location.href = "./dashboard.html";
         } else {
           status.textContent =
             "Registration successful! Please check your email to confirm your account.";
